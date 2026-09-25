@@ -54,3 +54,7 @@ button {
 button:hover {
     color: #fd2df3
 }
+.message {
+    font-weight: 600;
+    color: pink;
+}

@@ -4,6 +4,12 @@ import random
 #setup flask application
 app = Flask(__name__)
 
+#setup flashcard dictionary
+flashcards = [
+    {'id':0, 'front': 'What is the capital of France?', 'back': 'Paris'},
+    {'id':1, 'front': 'What is the capital of England?', 'back': 'London'}
+]
+
 #for securing the user's session 
 app.secret_key = "key123"
 
@@ -21,6 +27,10 @@ def about():
 @app.route("/flashcards")
 def flashcards():
     return render_template("flashcards.html")
+
+@app.route("/api/data")
+def get_data():
+    return app.send_static_file("data.json")
 
 @app.errorhandler(404)
 def not_found(error):
